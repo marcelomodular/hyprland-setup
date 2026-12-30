@@ -1,0 +1,81 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 28,
+  "margin": [0, 8, 0, 8],
+  "spacing": 6,
+  "modules-left": ["hyprland/workspaces"],
+  "modules-center": ["hyprland/window"],
+  "modules-right": ["backlight", "pulseaudio", "battery", "network", "tray", "clock"],
+  "hyprland/workspaces": {
+    "disable_current_workspace_text": true,
+    "all_workspaces": true,
+    "format": "{icon}",
+    "format-icons": {
+      "1": "1", "2": "2", "3": "3", "4": "4", "5": "5",
+      "6": "6", "7": "7", "8": "8", "9": "9", "10": "0"
+    },
+    "format-workspace": "{icon}",
+    "on-scroll-up": "hyprctl dispatch workspace e+1",
+    "on-scroll-down": "hyprctl dispatch workspace e-1"
+  },
+  "hyprland/window": {
+    "format": "{title}",
+    "max-length": 40,
+    "separate-outputs": false
+  },
+  "clock": {
+    "format": "{:%H:%M}",
+    "format-alt": "{:%d/%m %H:%M}"
+  },
+  "tray": {
+    "icon-size": 14,
+    "spacing": 8
+  },
+  "battery": {
+    "format": "{capacity}%",
+    "format-icons": ["", "", "", "▁▂▃▄▅▆▇█"],
+    "format-charging": "⚡{capacity}%",
+    "states": {
+      "warning": 20,
+      "critical": 10
+    },
+    "critical-format": "{capacity}% ⚠"
+  },
+  "network": {
+    "format-wifi": " {essid}",
+    "format-ethernet": "󰈀 {ipaddr}",
+    "format-linked": "󰈀",
+    "format-disconnected": "󰤭",
+    "tooltip-format": "{essid} — {signalStrength}%",
+    "on-click": "nm-connection-editor",
+    "on-click-right": "nmcli device wifi list"
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": " muted",
+    "format-icons": {
+      "default": [""],
+      "muted": [""],
+      "low": [""],
+      "critical": [""],
+      "none": [""]
+    },
+    "scroll-step": 5,
+    "on-click": "pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+  },
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "☀ {percent}%",
+    "format-icons": ["☀"],
+    "on-scroll-up": "brightnessctl s 5%+",
+    "on-scroll-down": "brightnessctl s 5%-"
+  },
+  "idle_inhibitor": {
+    "format": "◉",
+    "format-icons": { "inhibit": "◉", "allow": "○" }
+  }
+}

@@ -1,0 +1,58 @@
+/* wofi — solarpunk */
+window {
+    margin: 120px;
+    border: 1px solid alpha(#2e4234, 0.25);
+    border-radius: 14px;
+    background-color: #f2efe4;
+}
+
+#outer-box {
+    margin: 14px;
+}
+
+#inner-box {
+    border: 1px solid alpha(#2e4234, 0.15);
+    border-radius: 10px;
+    background-color: #eae6d8;
+}
+
+#input {
+    caret-color: #7a9e7e;
+    color: #2e4234;
+    placeholder-color: #8a9484;
+    font-family: "Hack", monospace;
+    font-size: 13px;
+}
+
+#entry {
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+
+#entry:selected {
+    background-color: #7a9e7e;
+    color: #f2efe4;
+}
+
+#text {
+    color: #2e4234;
+}
+
+#img {
+    margin-right: 10px;
+}
+
+#counter {
+    color: #8a9484;
+    font-size: 11px;
+}
+
+#mode {
+    color: #c4704f;
+    font-weight: bold;
+}
+
+#scroll {
+    background-color: alpha(#2e4234, 0.08);
+    border-radius: 4px;
+}

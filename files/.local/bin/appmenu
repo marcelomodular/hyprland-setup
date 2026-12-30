@@ -1,0 +1,5 @@
+#!/bin/sh
+# launcher de apps — fuzzel; estilo conforme o modo noturno
+CONF="$HOME/.config/fuzzel/fuzzel.ini"
+[ -f /tmp/.nightmode_on ] && CONF="$HOME/.config/fuzzel/fuzzel-night.ini"
+exec fuzzel --config "$CONF"

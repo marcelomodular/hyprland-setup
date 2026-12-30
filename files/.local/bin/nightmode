@@ -1,0 +1,31 @@
+#!/bin/sh
+# alterna modo noturno monocromático (waybar + bordas do hyprland)
+STATE=/tmp/.nightmode_on
+DAY_BORDER="rgba(6b6b6b99)"
+DAY_INACTIVE="rgba(6b6b6b55)"
+DAY_NOGROUP="rgba(6b6b6b33)"
+NIGHT_BORDER="rgba(aaaaaa77)"
+NIGHT_INACTIVE="rgba(77777755)"
+NIGHT_NOGROUP="rgba(77777733)"
+
+if [ -f "$STATE" ]; then
+    rm -f "$STATE"
+    STYLE="$HOME/.config/waybar/style.css"
+    BORDER="$DAY_BORDER"; INACTIVE="$DAY_INACTIVE"; NOGROUP="$DAY_NOGROUP"
+    MSG="modo dia"
+else
+    touch "$STATE"
+    STYLE="$HOME/.config/waybar/style-night.css"
+    BORDER="$NIGHT_BORDER"; INACTIVE="$NIGHT_INACTIVE"; NOGROUP="$NIGHT_NOGROUP"
+    MSG="modo noturno"
+fi
+
+hyprctl keyword general:col.active_border "$BORDER"
+hyprctl keyword general:col.inactive_border "$INACTIVE"
+hyprctl keyword general:col.nogroup_border "$NOGROUP"
+
+pkill waybar 2>/dev/null
+sleep 0.4
+nohup waybar -s "$STYLE" >/dev/null 2>&1 &
+
+dunstify -a hyprland -u low "tema: $MSG" 2>/dev/null || true

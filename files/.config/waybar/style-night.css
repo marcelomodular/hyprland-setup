@@ -1,0 +1,72 @@
+/* solarpunk waybar — night (monochrome) */
+@define-color bg #14161a;
+@define-color fg #d8d8d8;
+@define-color accent #9a9a9a;
+@define-color muted #6f6f6f;
+
+* {
+  font-family: "Hack", "Symbols Nerd Font Mono", "JetBrains Mono", "Noto Sans Mono", monospace;
+  font-size: 11px;
+  color: @fg;
+}
+
+window#waybar {
+  background: @bg;
+  border-bottom: 1px solid alpha(@fg, 0.12);
+}
+
+window#waybar.empty {
+  background: transparent;
+}
+
+#workspaces {
+  margin: 0 8px;
+}
+#workspaces button {
+  padding: 0 8px;
+  margin: 0 1px;
+  border-radius: 6px;
+  background: transparent;
+}
+#workspaces button.active {
+  background: transparent;
+  color: transparent;
+  border-bottom: 2px solid @accent;
+  font-weight: normal;
+}
+#workspaces button.urgent {
+  background: #8a8a8a;
+  color: #14161a;
+}
+
+#window {
+  margin: 0 10px;
+  color: @muted;
+  font-style: italic;
+}
+
+#battery {
+  margin-right: 10px;
+}
+#battery.critical,
+#battery.warning {
+  color: #c9c9c9;
+}
+
+#network {
+  margin-right: 10px;
+}
+#network.disconnected {
+  color: @muted;
+}
+
+#clock {
+  margin-right: 10px;
+}
+
+#tray {
+  margin-right: 8px;
+}
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}

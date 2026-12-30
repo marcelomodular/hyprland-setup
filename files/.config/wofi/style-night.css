@@ -1,0 +1,58 @@
+/* wofi — night (monochrome) */
+window {
+    margin: 120px;
+    border: 1px solid alpha(#d8d8d8, 0.2);
+    border-radius: 14px;
+    background-color: #14161a;
+}
+
+#outer-box {
+    margin: 14px;
+}
+
+#inner-box {
+    border: 1px solid alpha(#d8d8d8, 0.12);
+    border-radius: 10px;
+    background-color: #1c1f24;
+}
+
+#input {
+    caret-color: #9a9a9a;
+    color: #d8d8d8;
+    placeholder-color: #6f6f6f;
+    font-family: "Hack", monospace;
+    font-size: 13px;
+}
+
+#entry {
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+
+#entry:selected {
+    background-color: #9a9a9a;
+    color: #14161a;
+}
+
+#text {
+    color: #d8d8d8;
+}
+
+#img {
+    margin-right: 10px;
+}
+
+#counter {
+    color: #6f6f6f;
+    font-size: 11px;
+}
+
+#mode {
+    color: #b0b0b0;
+    font-weight: bold;
+}
+
+#scroll {
+    background-color: alpha(#d8d8d8, 0.1);
+    border-radius: 4px;
+}
